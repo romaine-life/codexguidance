@@ -12,11 +12,11 @@ It was agent-tools' `codexguidance` package until shared packages got repositori
 ## Using it
 
 ```text
-require github.com/romaine-life/codexguidance v0.1.0
+require forgejo.romaine.life/romaine-life/codexguidance v0.1.0
 ```
 
 ```go
-import "github.com/romaine-life/codexguidance"
+import "forgejo.romaine.life/romaine-life/codexguidance"
 
 plan, err := codexguidance.Build(codexguidance.Options{...})
 ```
