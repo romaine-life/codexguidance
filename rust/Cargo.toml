@@ -2,7 +2,31 @@
 name = "codexguidance"
 version = "0.1.0"
 edition = "2024"
-description = "The Rust crate for codexguidance, beside the Go package, which it takes over a part at a time (ATT-52)"
+description = "Installs the maintained Claude instruction chain for Codex, as the Go package does"
 license = "MIT"
 repository = "https://forgejo.romaine.life/romaine-life/codexguidance"
 publish = false
+
+[dependencies]
+# The manifest, the result and the fallback names, read and written as Go's encoding/json.
+gojson = { git = "https://forgejo.romaine.life/romaine-life/gojson", tag = "v0.1.0" }
+# The guidance sources, read over a slow link to the NAS as the Go package reads them; its
+# Go-worded file errors; Go's path/filepath.
+netfs = { git = "https://forgejo.romaine.life/romaine-life/netfs", tag = "v0.1.5" }
+# Go's regexp syntax and leftmost-first matching, over bytes as Go's strings are.
+regex = "1.12"
+serde = { version = "1.0.229", features = ["derive"] }
+sha2 = "0.10.9"
+# Codex's config.toml, read as go-toml reads it into a map.
+toml = "0.9"
+# Go's %q prints what Unicode calls printable as it is.
+unicode-general-category = "1.1.0"
+
+[target.'cfg(windows)'.dependencies]
+# Go's os.Rename is MoveFileEx, and os.Remove clears a read-only file's attribute.
+windows-sys = { version = "0.61.2", features = ["Win32_Foundation", "Win32_Storage_FileSystem"] }
+
+[dev-dependencies]
+# The comparison with Go reads the cases Go wrote (compare.rs).
+serde_json = "1.0.154"
+tempfile = "3.27.0"
