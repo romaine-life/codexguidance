@@ -41,7 +41,7 @@ codexguidance::main(&args, &mut std::io::stdout())?; // Go's Main: flags, build,
 It writes every file byte for byte as the Go does and fails with the Go's words: the manifest and
 the printed result through [gojson](https://forgejo.romaine.life/romaine-life/gojson), paths
 through [gopath](https://forgejo.romaine.life/romaine-life/gopath) (Go's `path/filepath`, by
-netfs), the sources read through netfs as the Go reads them, Go's string functions and `%q`
+netfs), the sources read through netfs as the Go reads them, Go's string functions (`Trim` included) and `%q`
 through [gostrings](https://forgejo.romaine.life/romaine-life/gostrings), and Go's `os.Remove`,
 `MkdirAll`, `CreateTemp` and `Rename` as Go makes them on Windows. `main` parses its flags with
 [goflag](https://forgejo.romaine.life/romaine-life/goflag), Go's `flag` package, usage text

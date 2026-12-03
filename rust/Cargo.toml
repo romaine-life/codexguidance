@@ -10,7 +10,7 @@ publish = false
 [dependencies]
 # Go's flag package, and Go's strings and %q, as the house's shared crates.
 goflag = { git = "https://forgejo.romaine.life/romaine-life/goflag", tag = "v0.1.0" }
-gostrings = { git = "https://forgejo.romaine.life/romaine-life/gostrings", tag = "v0.1.1" }
+gostrings = { git = "https://forgejo.romaine.life/romaine-life/gostrings", tag = "v0.1.2" }
 # The manifest, the result and the fallback names, read and written as Go's encoding/json.
 gojson = { git = "https://forgejo.romaine.life/romaine-life/gojson", tag = "v0.1.0" }
 # The guidance sources, read over a slow link to the NAS as the Go package reads them; its

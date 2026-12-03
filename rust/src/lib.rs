@@ -223,7 +223,7 @@ impl Plan {
         .into_bytes();
         for line in normalized(&b).split(|&c| c == b'\n') {
             if line.starts_with(b"@") && gostr::trim_space(line).len() > 1 {
-                let p = gostr::trim_ascii_set(gostr::trim_space(&line[1..]), b"\"");
+                let p = gostr::trim(gostr::trim_space(&line[1..]), b"\"");
                 let home = "S:/shell-config-profile-home/".len();
                 let path = if gostr::lower_has_prefix(p, "s:/shell-config-profile-home/")
                     || gostr::lower_has_prefix(p, r"s:\shell-config-profile-home\")
@@ -362,8 +362,8 @@ pub fn build(o: Options) -> Result<Plan, Error> {
                 let Some(nm) = SKILL_NAME.captures(head) else {
                     return Err(Error::new(format!("missing skill name: {file}")));
                 };
-                let name = path_text(gostr::trim_ascii_set(gostr::trim_space(&nm[1]), b"\"'"))
-                    .replace('_', "-");
+                let name =
+                    path_text(gostr::trim(gostr::trim_space(&nm[1]), b"\"'")).replace('_', "-");
                 if !VALID_NAME.is_match(name.as_bytes())
                     || name.len() > 64
                     || !DESCRIPTION.is_match(head)
