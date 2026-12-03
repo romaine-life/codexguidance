@@ -9,7 +9,6 @@
 //! that was measured and what differs.
 
 mod cli;
-mod flags;
 mod gostr;
 mod osops;
 

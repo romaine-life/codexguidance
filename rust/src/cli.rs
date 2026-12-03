@@ -5,7 +5,8 @@ use std::io::Write;
 
 use netfs::filepath;
 
-use crate::flags::FlagSet;
+use goflag::{Buffer, ErrorHandling, FlagSet};
+
 use crate::{Error, Options, build, gostr};
 
 /// Go's `os.UserHomeDir`.
@@ -30,42 +31,40 @@ const HOME_PROFILE: &str = r"\\NelsonNAS\files\shell-config-profile-home";
 /// Go's `Main(args, w)`: `args` are the arguments after the program's name; the usage,
 /// a flag's error and the result go to `w`.
 pub fn main(args: &[String], w: &mut dyn Write) -> Result<(), Error> {
-    let mut f = FlagSet::new("agent-guidance");
-    f.string(
+    let mut f = FlagSet::new("agent-guidance", ErrorHandling::ContinueOnError);
+    // Go's f.SetOutput(w): the usage and a flag's error, written to `w` once parsing ends.
+    let flag_out = Buffer::new();
+    f.set_output(Some(Box::new(flag_out.clone())));
+    let shell_config = f.string(
         "shell-config",
-        getenv("SHELL_CONFIG_DIR"),
+        &getenv("SHELL_CONFIG_DIR"),
         "maintained shell-config checkout",
     );
-    f.string(
+    let profile = f.string(
         "profile-number",
-        getenv("PROFILE_NUM"),
+        &getenv("PROFILE_NUM"),
         "numbered profile; never inferred from OS",
     );
-    f.string(
-        "profile-root",
-        String::new(),
-        "explicit numbered profile root",
-    );
-    f.string(
-        "home-profile-root",
-        String::new(),
-        "shared home profile root",
-    );
-    f.string("codex-home", getenv("CODEX_HOME"), "Codex home");
-    f.bool("dry-run", false, "show drift without writing");
-    f.bool("check", false, "fail if installed guidance differs");
-    f.parse(args, w).map_err(Error::new)?;
+    let profile_root = f.string("profile-root", "", "explicit numbered profile root");
+    let home_profile_root = f.string("home-profile-root", "", "shared home profile root");
+    let codex_home = f.string("codex-home", &getenv("CODEX_HOME"), "Codex home");
+    let dry = f.bool("dry-run", false, "show drift without writing");
+    let check = f.bool("check", false, "fail if installed guidance differs");
+    let parsed = f.parse(args.iter().cloned());
+    // Go's flag package drops an error writing its output.
+    let _ = w.write_all(flag_out.contents().as_bytes());
+    parsed.map_err(|e| Error::new(e.to_string()))?;
     if f.narg() != 0 {
         return Err(Error::new("unexpected arguments"));
     }
     let mut o = Options {
-        shell_config: f.get_string("shell-config"),
-        profile_root: f.get_string("profile-root"),
-        home_profile_root: f.get_string("home-profile-root"),
-        codex_home: f.get_string("codex-home"),
+        shell_config: shell_config.get(),
+        profile_root: profile_root.get(),
+        home_profile_root: home_profile_root.get(),
+        codex_home: codex_home.get(),
     };
-    let profile = f.get_string("profile-number");
-    let (dry, check) = (f.get_bool("dry-run"), f.get_bool("check"));
+    let profile = profile.get();
+    let (dry, check) = (dry.get(), check.get());
     if o.codex_home.is_empty() {
         o.codex_home = filepath::join(&[&user_home_dir()?, ".codex"]);
     }

@@ -60,7 +60,7 @@ fn run_case(work: &str, c: &Value) -> String {
             .collect();
         let mut w = Vec::new();
         let r = crate::main(&args, &mut w);
-        let _ = writeln!(out, "main: {}", gostr::quote(&String::from_utf8_lossy(&w)));
+        let _ = writeln!(out, "main: {}", gostr::quote(&w));
         if let Err(e) = r {
             let _ = writeln!(out, "main error: {e}");
         }

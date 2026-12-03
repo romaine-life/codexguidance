@@ -40,9 +40,12 @@ codexguidance::main(&args, &mut std::io::stdout())?; // Go's Main: flags, build,
 
 It writes every file byte for byte as the Go does and fails with the Go's words: the manifest and
 the printed result through [gojson](https://forgejo.romaine.life/romaine-life/gojson), paths
-through netfs's port of Go's `path/filepath`, the sources read through netfs as the Go reads
-them, and Go's `os.Remove`, `MkdirAll`, `CreateTemp` and `Rename` as Go makes them on Windows.
-`main` parses its flags as Go's `flag` package does, usage text included.
+through [gopath](https://forgejo.romaine.life/romaine-life/gopath) (Go's `path/filepath`, by
+netfs), the sources read through netfs as the Go reads them, Go's string functions and `%q`
+through [gostrings](https://forgejo.romaine.life/romaine-life/gostrings), and Go's `os.Remove`,
+`MkdirAll`, `CreateTemp` and `Rename` as Go makes them on Windows. `main` parses its flags with
+[goflag](https://forgejo.romaine.life/romaine-life/goflag), Go's `flag` package, usage text
+included.
 
 What differs: a malformed `config.toml` in Codex's home is refused where the Go refuses it, but
 the toml crate words the refusal its own way (`Codex config: toml: duplicate key` where go-toml

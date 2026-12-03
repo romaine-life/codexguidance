@@ -70,7 +70,9 @@ checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
 name = "codexguidance"
 version = "0.1.0"
 dependencies = [
+ "goflag",
  "gojson",
+ "gostrings 0.1.0 (git+https://forgejo.romaine.life/romaine-life/gostrings?tag=v0.1.1)",
  "netfs",
  "regex",
  "serde",
@@ -78,7 +80,6 @@ dependencies = [
  "sha2",
  "tempfile",
  "toml",
- "unicode-general-category",
  "windows-sys 0.61.2",
 ]
 
@@ -332,6 +333,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "goflag"
+version = "0.1.0"
+source = "git+https://forgejo.romaine.life/romaine-life/goflag?tag=v0.1.0#784276161f4e757701710f90333627fcfb9dad7a"
+dependencies = [
+ "gostrings 0.1.0 (git+https://forgejo.romaine.life/romaine-life/gostrings?tag=v0.1.1)",
+ "gotime",
+]
+
+[[package]]
 name = "gojson"
 version = "0.1.0"
 source = "git+https://forgejo.romaine.life/romaine-life/gojson?tag=v0.1.0#def8d9d9c4c131876fff612f879ad99a5e05a18e"
@@ -339,6 +349,34 @@ dependencies = [
  "base64",
  "serde",
  "serde_json",
+]
+
+[[package]]
+name = "gopath"
+version = "0.1.0"
+source = "git+https://forgejo.romaine.life/romaine-life/gopath?tag=v0.1.0#6db20a40edd72a476ed33911117ca7d35f82a356"
+dependencies = [
+ "gostrings 0.1.0 (git+https://forgejo.romaine.life/romaine-life/gostrings?tag=v0.1.0)",
+ "windows-sys 0.61.2",
+]
+
+[[package]]
+name = "gostrings"
+version = "0.1.0"
+source = "git+https://forgejo.romaine.life/romaine-life/gostrings?tag=v0.1.0#7be406021a488db0c40a2eedde6be94d8fadd4ea"
+
+[[package]]
+name = "gostrings"
+version = "0.1.0"
+source = "git+https://forgejo.romaine.life/romaine-life/gostrings?tag=v0.1.1#6e5dfa503e7530e1faa2f9a05cd5c849ee80715a"
+
+[[package]]
+name = "gotime"
+version = "0.1.0"
+source = "git+https://forgejo.romaine.life/romaine-life/gotime?tag=v0.1.2#eb1e6dff0367140e6a4829580045536eab4e904d"
+dependencies = [
+ "gojson",
+ "serde",
 ]
 
 [[package]]
@@ -664,8 +702,9 @@ dependencies = [
 [[package]]
 name = "netfs"
 version = "0.1.0"
-source = "git+https://forgejo.romaine.life/romaine-life/netfs?tag=v0.1.5#7c7fb5ba0796cac8583ace59015b2dbe7c125cfa"
+source = "git+https://forgejo.romaine.life/romaine-life/netfs?tag=v0.1.6#0faea283876fe2988cf12a72e635f39472dcfaf2"
 dependencies = [
+ "gopath",
  "netclient",
  "windows-sys 0.61.2",
 ]
@@ -1200,12 +1239,6 @@ name = "typenum"
 version = "1.20.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20"
-
-[[package]]
-name = "unicode-general-category"
-version = "1.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0b993bddc193ae5bd0d623b49ec06ac3e9312875fdae725a975c51db1cc1677f"
 
 [[package]]
 name = "unicode-ident"
