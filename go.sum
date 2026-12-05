@@ -1,7 +1,7 @@
-forgejo.romaine.life/romaine-life/netclient v0.1.2 h1:fftF7ok2udzLffgAbDJbH6T2ZOt9fU2khj+E8W3LeM0=
-forgejo.romaine.life/romaine-life/netclient v0.1.2/go.mod h1:kBy//rRAWIAPqiZIlO2yjVmu0fLRU7D/HU3olHbGRkI=
-forgejo.romaine.life/romaine-life/netfs v0.1.1 h1:ZbRg6ZP3Mlk99tij+q4au6ED8W9GZ8/vU0Pr7FVwbsc=
-forgejo.romaine.life/romaine-life/netfs v0.1.1/go.mod h1:AKkkRaV4KnzTzpilCZxy9MyeMDsho8I7f72JFp3Uf8w=
+forgejo.romaine.life/ordos/netclient v0.1.8 h1:7hq/hmX6U+ToQ9VpXC/NCKcrIdlW/dwXOwnb/6ZL0Sk=
+forgejo.romaine.life/ordos/netclient v0.1.8/go.mod h1:d3K1DYrHCyfyBMrhUV5hJvEAekpS631Lii8e1v9BMyc=
+forgejo.romaine.life/ordos/netfs v0.1.10 h1:tiaylZPuA8nfHoJEB9whtOszjldwJDN9hdHkIgfmqD4=
+forgejo.romaine.life/ordos/netfs v0.1.10/go.mod h1:S+WZFXVOpl1+0U7Ya6+mN1QDnfPJigFUIdVJJwTp37U=
 github.com/pelletier/go-toml/v2 v2.4.3 h1:GTRvJQutkOSftxIFD5xw9aepkYNuPWmVJpffdDPYVpY=
 github.com/pelletier/go-toml/v2 v2.4.3/go.mod h1:2gIqNv+qfxSVS7cM2xJQKtLSTLUE9V8t9Stt+h56mCY=
 golang.org/x/sys v0.49.0 h1:XbzkgYJHdqh/8m2Uu0W/dQv8nktxx4BFHp1M0gROTXA=

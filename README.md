@@ -1,9 +1,13 @@
 # codexguidance
 
+> A library of [ordos](https://forgejo.romaine.life/ordos/ordos): ordos is its first consumer,
+> and what ordos needs decides a change here. Repositories outside ordos use it too, from
+> `forgejo.romaine.life/ordos/codexguidance`; what they need comes second.
+
 Installs the maintained Claude instruction chain for Codex: it builds `~/.codex/AGENTS.md` and Codex's
 skills and settings from the same chain Claude loads, previews and repairs what it owns, and
 leaves everything else as it is. home-sync runs it on every home PC, and agent-guidance is the
-standalone installer. It reads the shares through [netfs](https://forgejo.romaine.life/romaine-life/netfs).
+standalone installer. It reads the shares through [netfs](https://forgejo.romaine.life/ordos/netfs).
 
 It was agent-tools' `codexguidance` package until shared packages got repositories of their own
 ([AGT-85](https://openproject.home.romaine.life/wp/AGT-85),
@@ -12,11 +16,11 @@ It was agent-tools' `codexguidance` package until shared packages got repositori
 ## Using it
 
 ```text
-require forgejo.romaine.life/romaine-life/codexguidance v0.1.0
+require forgejo.romaine.life/ordos/codexguidance v0.1.0
 ```
 
 ```go
-import "forgejo.romaine.life/romaine-life/codexguidance"
+import "forgejo.romaine.life/ordos/codexguidance"
 
 plan, err := codexguidance.Build(codexguidance.Options{...})
 ```
@@ -29,7 +33,7 @@ The crate in `rust/` does the same in Rust, for agent-guidance and home-sync onc
 Go user has.
 
 ```toml
-codexguidance = { git = "https://forgejo.romaine.life/romaine-life/codexguidance", tag = "<the latest release tag>" }
+codexguidance = { git = "https://forgejo.romaine.life/ordos/codexguidance", tag = "<the latest release tag>" }
 ```
 
 ```rust
@@ -39,12 +43,12 @@ codexguidance::main(&args, &mut std::io::stdout())?; // Go's Main: flags, build,
 ```
 
 It writes every file byte for byte as the Go does and fails with the Go's words: the manifest and
-the printed result through [gojson](https://forgejo.romaine.life/romaine-life/gojson), paths
-through [gopath](https://forgejo.romaine.life/romaine-life/gopath) (Go's `path/filepath`, by
+the printed result through [gojson](https://forgejo.romaine.life/ordos/gojson), paths
+through [gopath](https://forgejo.romaine.life/ordos/gopath) (Go's `path/filepath`, by
 netfs), the sources read through netfs as the Go reads them, Go's string functions (`Trim` included) and `%q`
-through [gostrings](https://forgejo.romaine.life/romaine-life/gostrings), and Go's `os.Remove`,
+through [gostrings](https://forgejo.romaine.life/ordos/gostrings), and Go's `os.Remove`,
 `MkdirAll`, `CreateTemp` and `Rename` as Go makes them on Windows. `main` parses its flags with
-[goflag](https://forgejo.romaine.life/romaine-life/goflag), Go's `flag` package, usage text
+[goflag](https://forgejo.romaine.life/ordos/goflag), Go's `flag` package, usage text
 included.
 
 What differs: a malformed `config.toml` in Codex's home is refused where the Go refuses it, but
