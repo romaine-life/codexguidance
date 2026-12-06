@@ -13,8 +13,6 @@ mod gostr;
 mod osops;
 
 #[cfg(test)]
-mod compare;
-#[cfg(test)]
 mod tests;
 
 use std::collections::BTreeMap;

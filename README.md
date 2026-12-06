@@ -62,17 +62,6 @@ crate reports the first by name.
 `go test ./...` and `cargo test`, on temporary folders; `cargo test` runs the Go package's tests
 carried over one for one.
 
-The comparison with Go runs only when `CMP_DIR` names a scratch folder: `go test -run
-'TestCompare' .` writes generated cases and Go's answers there, and `cargo test compare --
---nocapture --test-threads=1` runs the same cases through the crate at the same paths and
-prints the counts and every difference. On 2026-12-03 (Go 1.26.4, Windows): 1,500 generated
-chains and Codex homes through `Build` and `Reconcile` (766 reaching Codex's home, 591 of them
-with skills, 235 removing an earlier run's files; the rest failing in each of the Go's ways)
-and through `Main` and its flags, every answer Go's: the planned files, the results, the
-errors, and Codex's home afterwards. 6,000 generated TOML documents through the config merge,
-TOML 1.1 forms and mutations included: the same documents taken, the same text written, and
-2,853 refused by both with the toml crate's words.
-
 ## Shipping
 
 A library: the `release-module` topic in
