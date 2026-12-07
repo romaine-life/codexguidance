@@ -18,7 +18,7 @@ import (
 
 	"github.com/pelletier/go-toml/v2"
 
-	"forgejo.romaine.life/ordos/netfs"
+	"forgejo.romaine.life/ix/netfs"
 )
 
 type Options struct {
