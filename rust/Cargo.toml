@@ -9,13 +9,13 @@ publish = false
 
 [dependencies]
 # Go's flag package, and Go's strings and %q, as the house's shared crates.
-goflag = { git = "https://forgejo.romaine.life/ix/goflag", tag = "v0.1.3" }
-gostrings = { git = "https://forgejo.romaine.life/ix/gostrings", tag = "v0.1.4" }
+goflag = { git = "https://forgejo.romaine.life/ix/goflag", tag = "v0.1.8" }
+gostrings = { git = "https://forgejo.romaine.life/ix/gostrings" }
 # The manifest, the result and the fallback names, read and written as Go's encoding/json.
-gojson = { git = "https://forgejo.romaine.life/ix/gojson", tag = "v0.1.0" }
+gojson = { git = "https://forgejo.romaine.life/ix/gojson" }
 # The guidance sources, read over a slow link to the NAS as the Go package reads them; its
 # Go-worded file errors; Go's path/filepath.
-netfs = { git = "https://forgejo.romaine.life/ix/netfs", tag = "v0.1.10" }
+netfs = { git = "https://forgejo.romaine.life/ix/netfs", tag = "v0.1.13" }
 # Go's regexp syntax and leftmost-first matching, over bytes as Go's strings are.
 regex = "1.12"
 serde = { version = "1.0.229", features = ["derive"] }
